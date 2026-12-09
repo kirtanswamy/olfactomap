@@ -1,0 +1,14 @@
+{
+  "status": "Not run",
+  "reason": "Dataset-dependent benchmarks require the external curated dataset and all requested folds/seeds.",
+  "splits": ["iterative-stratified", "murcko-scaffold"],
+  "models": [
+    "Label Prior",
+    "Morgan + Logistic Regression",
+    "Morgan + LightGBM",
+    "Single MPNN",
+    "10-model Ensemble"
+  ],
+  "metrics": ["macro AUROC", "macro AUPRC", "Precision@3", "Recall@5", "ECE", "Brier score", "head/mid/tail AUROC and AUPRC"],
+  "values": "Not run"
+}

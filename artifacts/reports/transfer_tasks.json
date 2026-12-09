@@ -1,0 +1,8 @@
+{
+  "status": "Not run",
+  "reason": "Transfer datasets are external and are not bundled.",
+  "tasks": {
+    "dravnieks_1985": {"pom_embedding": "Not run", "morgan_fingerprint": "Not run"},
+    "keller_2016": {"pom_embedding": "Not run", "morgan_fingerprint": "Not run"}
+  }
+}

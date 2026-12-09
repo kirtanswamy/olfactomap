@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">OlfactoMap placeholder illustration</title>
+  <desc id="desc">An abstract molecular scatter illustration labelled placeholder only; no model data or UMAP coordinates are shown.</desc>
+  <rect width="1200" height="640" fill="#0b1220"/>
+  <g stroke="#334155" stroke-width="2" opacity=".55" fill="none">
+    <path d="M145 190 L260 140 L365 205 L485 150 L610 225 L740 165 L865 225 L1000 170"/>
+    <path d="M180 390 L300 330 L420 400 L545 345 L660 425 L790 355 L930 420 L1060 350"/>
+    <path d="M260 140 L300 330 M485 150 L545 345 M740 165 L790 355 M865 225 L930 420"/>
+  </g>
+  <g fill="#38bdf8" opacity=".8">
+    <circle cx="145" cy="190" r="9"/><circle cx="365" cy="205" r="11"/><circle cx="610" cy="225" r="8"/><circle cx="865" cy="225" r="10"/>
+  </g>
+  <g fill="#2dd4bf" opacity=".8">
+    <circle cx="300" cy="330" r="9"/><circle cx="545" cy="345" r="11"/><circle cx="790" cy="355" r="8"/><circle cx="1060" cy="350" r="10"/>
+  </g>
+  <rect x="165" y="245" width="870" height="150" rx="24" fill="#111827" stroke="#64748b" stroke-width="2"/>
+  <text x="600" y="305" text-anchor="middle" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="700">PLACEHOLDER ONLY</text>
+  <text x="600" y="350" text-anchor="middle" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="23">Verified OOF map and final reference model not yet generated</text>
+</svg>

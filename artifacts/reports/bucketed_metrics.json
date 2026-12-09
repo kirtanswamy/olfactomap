@@ -1,0 +1,13 @@
+{
+  "status": "Not run",
+  "support_bucket_definition": {
+    "head": ">200 positive molecules in the complete processed dataset",
+    "mid": "50-200 positive molecules in the complete processed dataset",
+    "tail": "20-49 positive molecules in the complete processed dataset"
+  },
+  "metrics": {
+    "head": {"auroc": "Not run", "auprc": "Not run", "valid_label_counts": "Not run"},
+    "mid": {"auroc": "Not run", "auprc": "Not run", "valid_label_counts": "Not run"},
+    "tail": {"auroc": "Not run", "auprc": "Not run", "valid_label_counts": "Not run"}
+  }
+}
