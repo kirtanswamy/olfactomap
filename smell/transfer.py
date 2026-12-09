@@ -3,6 +3,7 @@
 The external task datasets are intentionally not bundled. Supply a prepared CSV
 with an explicit SMILES column and a single binary or numeric target column.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -12,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.linear_model import LogisticRegression, RidgeCV
 from sklearn.metrics import (
     accuracy_score,
     average_precision_score,
@@ -21,6 +22,8 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 from smell.data.featurize import canonical_smiles, mol_to_data
 from smell.embed import encode, load_model
@@ -89,7 +92,7 @@ def run_transfer_task(task: str, csv_path: Path | None, target_col: str | None,
                            "auprc": float(average_precision_score(y[test_idx], predictions)) if np.unique(y[test_idx]).size == 2 else None,
                            "accuracy_at_0_5": float(accuracy_score(y[test_idx], predictions >= 0.5))}
             else:
-                estimator = Ridge(alpha=1.0)
+                estimator = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-2, 4, 25)))
                 estimator.fit(matrix[train_idx], y[train_idx])
                 predictions = estimator.predict(matrix[test_idx])
                 metrics = {"r2": float(r2_score(y[test_idx], predictions)),

@@ -34,8 +34,30 @@
     "embedding_dimension": {
       "passed": true,
       "projection_dimension": 256,
-      "artifact_files_checked": [],
-      "status": "Not run; no generated embeddings are present"
+      "artifact_files_checked": [
+        "embeddings_oof_random_f0_s0.npz",
+        "embeddings_oof_random_f0_s1.npz",
+        "embeddings_oof_random_f1_s0.npz",
+        "embeddings_oof_random_f1_s1.npz",
+        "embeddings_oof_random_f2_s0.npz",
+        "embeddings_oof_random_f2_s1.npz",
+        "embeddings_oof_random_f3_s0.npz",
+        "embeddings_oof_random_f3_s1.npz",
+        "embeddings_oof_random_f4_s0.npz",
+        "embeddings_oof_random_f4_s1.npz",
+        "embeddings_oof_scaffold_f0_s0.npz",
+        "embeddings_oof_scaffold_f0_s1.npz",
+        "embeddings_oof_scaffold_f1_s0.npz",
+        "embeddings_oof_scaffold_f1_s1.npz",
+        "embeddings_oof_scaffold_f2_s0.npz",
+        "embeddings_oof_scaffold_f2_s1.npz",
+        "embeddings_oof_scaffold_f3_s0.npz",
+        "embeddings_oof_scaffold_f3_s1.npz",
+        "embeddings_oof_scaffold_f4_s0.npz",
+        "embeddings_oof_scaffold_f4_s1.npz",
+        "reference_map.npz"
+      ],
+      "status": "checked"
     },
     "documentation": {
       "passed": true,

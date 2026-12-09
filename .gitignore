@@ -65,3 +65,11 @@ Thumbs.db
 .vscode/
 .idea/
 *.egg-info/
+
+# Generated per-fold CV/transfer reports and UMAP plots
+artifacts/reports/aggregated/
+artifacts/reports/transfer/
+artifacts/reports/transfer_scaffold/
+artifacts/reports/*_f*_s*.json
+artifacts/reports/umap_oof_*.png
+artifacts/reports/umap_reference_full_data.png

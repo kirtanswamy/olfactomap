@@ -129,7 +129,7 @@ def generate_reports(report_dir: Path, split: str, seed: int | None = None) -> d
 
     baseline_models = ("prior", "morgan_lr", "morgan_lightgbm")
     baseline_results = {}
-    baseline_root = report_dir / "baselines"
+    baseline_root = report_dir / "baselines" if list((report_dir / "baselines").glob(f"*_{split}_f*_s*.json")) else report_dir
     for model_name in baseline_models:
         runs: dict[tuple[int, int], dict] = {}
         if baseline_root.exists():

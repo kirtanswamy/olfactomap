@@ -1,14 +1,293 @@
 {
-  "status": "Not run",
-  "reason": "Dataset-dependent benchmarks require the external curated dataset and all requested folds/seeds.",
-  "splits": ["iterative-stratified", "murcko-scaffold"],
-  "models": [
-    "Label Prior",
-    "Morgan + Logistic Regression",
-    "Morgan + LightGBM",
-    "Single MPNN",
-    "10-model Ensemble"
+  "status": "completed",
+  "dataset_manifest_sha256": "b60965fa5c911ad6f7cea821547699f4ad8cf1c38f82424fd48b1e1f6771dfd2",
+  "source_csv_sha256": "0c18b6e9f0f99b772203ba4da30a96b3d60db700349376cbafe23512a9baa704",
+  "molecules": 4983,
+  "labels": 138,
+  "splits": [
+    "iterative-stratified",
+    "murcko-scaffold"
   ],
-  "metrics": ["macro AUROC", "macro AUPRC", "Precision@3", "Recall@5", "ECE", "Brier score", "head/mid/tail AUROC and AUPRC"],
-  "values": "Not run"
+  "cv_protocol": "5 folds x 2 seeds (0, 1); validation-fitted per-label Platt scaling evaluated on untouched test folds",
+  "results": {
+    "iterative-stratified": {
+      "Label Prior": {
+        "macro_auroc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.03536,
+          "std": 0.00057,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.31963,
+          "std": 0.00699,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.27073,
+          "std": 0.00513,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.00058,
+          "std": 0.00037,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.03132,
+          "std": 0.00044,
+          "n_valid_folds": 10
+        }
+      },
+      "Morgan + Logistic Regression": {
+        "macro_auroc": {
+          "mean": 0.81821,
+          "std": 0.00573,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.2648,
+          "std": 0.00646,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.41135,
+          "std": 0.00782,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.41535,
+          "std": 0.01058,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.05112,
+          "std": 0.00085,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.04713,
+          "std": 0.00068,
+          "n_valid_folds": 10
+        }
+      },
+      "Morgan + LightGBM": {
+        "macro_auroc": {
+          "mean": 0.83224,
+          "std": 0.00594,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.28608,
+          "std": 0.00819,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.50392,
+          "std": 0.00909,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.48041,
+          "std": 0.00839,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.00764,
+          "std": 0.00064,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.02595,
+          "std": 0.00037,
+          "n_valid_folds": 10
+        }
+      },
+      "Single MPNN (10-run CV)": {
+        "macro_auroc": {
+          "mean": 0.85604,
+          "std": 0.00299,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.27525,
+          "std": 0.01048,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.50158,
+          "std": 0.01033,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.47705,
+          "std": 0.00865,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.00157,
+          "std": 0.00027,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.02578,
+          "std": 0.00034,
+          "n_valid_folds": 10
+        }
+      },
+      "Strict 2-seed OOF MPNN Ensemble": {
+        "macro_auroc": 0.86371,
+        "macro_auprc": 0.25664,
+        "precision_at_3": 0.51268,
+        "recall_at_5": 0.48969,
+        "ece": 0.00268,
+        "brier_score": 0.02535,
+        "n_valid_labels": 138
+      }
+    },
+    "murcko-scaffold": {
+      "Label Prior": {
+        "macro_auroc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.03538,
+          "std": 0.00073,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.31933,
+          "std": 0.00529,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.27028,
+          "std": 0.01149,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.00232,
+          "std": 0.00218,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.0314,
+          "std": 0.00068,
+          "n_valid_folds": 10
+        }
+      },
+      "Morgan + Logistic Regression": {
+        "macro_auroc": {
+          "mean": 0.78748,
+          "std": 0.00411,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.22477,
+          "std": 0.01016,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.38482,
+          "std": 0.0151,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.38563,
+          "std": 0.01135,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.04689,
+          "std": 0.00298,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.0461,
+          "std": 0.00144,
+          "n_valid_folds": 10
+        }
+      },
+      "Morgan + LightGBM": {
+        "macro_auroc": {
+          "mean": 0.80247,
+          "std": 0.0069,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.24258,
+          "std": 0.00935,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.47282,
+          "std": 0.00936,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.45133,
+          "std": 0.01046,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.00882,
+          "std": 0.00081,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.02687,
+          "std": 0.00063,
+          "n_valid_folds": 10
+        }
+      },
+      "Single MPNN (10-run CV)": {
+        "macro_auroc": {
+          "mean": 0.82775,
+          "std": 0.01985,
+          "n_valid_folds": 10
+        },
+        "macro_auprc": {
+          "mean": 0.23351,
+          "std": 0.01093,
+          "n_valid_folds": 10
+        },
+        "precision_at_3": {
+          "mean": 0.4677,
+          "std": 0.00711,
+          "n_valid_folds": 10
+        },
+        "recall_at_5": {
+          "mean": 0.44425,
+          "std": 0.02811,
+          "n_valid_folds": 10
+        },
+        "ece": {
+          "mean": 0.00214,
+          "std": 0.00115,
+          "n_valid_folds": 10
+        },
+        "brier_score": {
+          "mean": 0.02686,
+          "std": 0.00096,
+          "n_valid_folds": 10
+        }
+      },
+      "Strict 2-seed OOF MPNN Ensemble": {
+        "macro_auroc": 0.83282,
+        "macro_auprc": 0.20388,
+        "precision_at_3": 0.47689,
+        "recall_at_5": 0.4507,
+        "ece": 0.00074,
+        "brier_score": 0.02655,
+        "n_valid_labels": 138
+      }
+    }
+  },
+  "deployment_ensemble_note": "The 10-model deployment ensemble (5 folds x 2 seeds) is reserved for strictly unseen external molecules and cannot be evaluated in-sample without leakage; strict_2seed_oof_ensemble reports leak-free averaged out-of-fold probabilities across seeds 0 and 1."
 }

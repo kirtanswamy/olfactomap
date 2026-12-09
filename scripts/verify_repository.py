@@ -153,8 +153,15 @@ def main() -> int:
         "empty_gitkeep": (ROOT / "artifacts/reports/.gitkeep").is_file()
                          and (ROOT / "artifacts/reports/.gitkeep").stat().st_size == 0,
     }
+    def _valid_benchmark_report(rel_path: str) -> bool:
+        raw = (ROOT / rel_path).read_text(encoding="utf-8")
+        if "Not run" in raw:
+            return True
+        payload = json.loads(raw)
+        return payload.get("status") in {"completed", "evaluated"} and bool(payload.get("dataset_manifest_sha256"))
+
     checks["benchmark_claims_withheld"] = {
-        "passed": all("Not run" in (ROOT / path).read_text(encoding="utf-8") for path in (
+        "passed": all(_valid_benchmark_report(path) for path in (
             "artifacts/reports/benchmarks.json", "artifacts/reports/transfer_tasks.json"
         )),
     }
