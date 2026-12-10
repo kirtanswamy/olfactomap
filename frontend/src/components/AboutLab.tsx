@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
+import { apiUrl } from "../apiBase";
 import type { HealthResponse } from "../types";
 
 type Metric=number|{mean:number;std?:number;n_valid_folds?:number};
@@ -15,7 +16,7 @@ const STAGES=["Molecular Graph","4-Step MPNN","Platt Calibration","256-D Space &
 const ATOMS=[{id:"ring",label:"Aromatic ring carbon",x:170,y:130,element:"C",number:6,degree:3,hyb:"SP2",aromatic:true,ring:true,h:0},{id:"aldehyde",label:"Aldehyde oxygen",x:328,y:52,element:"O",number:8,degree:1,hyb:"SP2",aromatic:false,ring:false,h:0},{id:"phenol",label:"Phenolic oxygen",x:314,y:207,element:"O",number:8,degree:2,hyb:"SP2",aromatic:false,ring:false,h:1},{id:"ether",label:"Methoxy oxygen",x:86,y:78,element:"O",number:8,degree:2,hyb:"SP3",aromatic:false,ring:false,h:0},{id:"methyl",label:"Methoxy methyl carbon",x:38,y:28,element:"C",number:6,degree:1,hyb:"SP3",aromatic:false,ring:false,h:3}];
 export function AboutLab({health,data,apiBase="http://127.0.0.1:8000"}:{health:HealthResponse|null;data:Record<string,unknown>|null;apiBase?:string}){
  const [stage,setStage]=useState(0),[atom,setAtom]=useState(ATOMS[0]),[hop,setHop]=useState(0),[seed,setSeed]=useState(0),[playing,setPlaying]=useState(false),[calView,setCalView]=useState<"raw"|"calibrated"|"both">("both"),[split,setSplit]=useState("iterative-stratified"),[payload,setPayload]=useState<Payload|null>(data as Payload|null);
- useEffect(()=>{if(data){setPayload(data as Payload);return}let live=true;fetch(`${apiBase}/benchmarks`).then(r=>r.ok?r.json():null).then(value=>{if(live&&value)setPayload(value as Payload)}).catch(()=>{});return()=>{live=false}},[data,apiBase]);
+ useEffect(()=>{if(data){setPayload(data as Payload);return}let live=true;fetch(apiUrl("/benchmarks")).then(r=>r.ok?r.json():null).then(value=>{if(live&&value)setPayload(value as Payload)}).catch(()=>{});return()=>{live=false}},[data,apiBase]);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setHop(value=>(value+1)%5),900);return()=>window.clearInterval(timer)},[playing]);
  const report=payload?.benchmarks??FALLBACK.benchmarks!,tasks=payload?.transfer_tasks?.tasks??FALLBACK.transfer_tasks!.tasks!,results=report.results?.[split]??{};
  const rows=Object.entries(results).map(([name,values])=>({name,auc:metric(values.macro_auroc),auprc:metric(values.macro_auprc),ece:metric(values.ece)})).filter(row=>typeof row.auc==="number");
