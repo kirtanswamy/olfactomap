@@ -1,0 +1,26 @@
+data:
+  min_positives: 20
+  n_folds: 5
+  split: random
+model:
+  hidden: 192
+  message_steps: 4
+  set2set_steps: 3
+  dropout: 0.15
+  projection_dim: 256
+  use_global_features: true
+train:
+  epochs: 150
+  patience: 25
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.00001
+  warmup_epochs: 5
+  pos_weight_max: 20.0
+  grad_clip: 5.0
+  num_workers: 0
+paths:
+  dataset_dir: artifacts/dataset
+  checkpoint_dir: artifacts/checkpoints
+  report_dir: artifacts/reports
+  embedding_dir: artifacts/embeddings

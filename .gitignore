@@ -1,0 +1,75 @@
+# Python environments, bytecode and test/lint caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.*
+*.token
+.npmrc
+.pypirc
+.netrc
+id_rsa
+id_ed25519
+
+# Generated scientific data and model artifacts
+artifacts/raw/
+artifacts/dataset/
+!artifacts/dataset/.gitkeep
+artifacts/checkpoints/
+artifacts/embeddings/
+artifacts/cache/
+artifacts/**/*.parquet
+artifacts/**/*.pt
+artifacts/**/*.pth
+artifacts/**/*.ckpt
+artifacts/**/*.npy
+artifacts/**/*.npz
+artifacts/**/*.joblib
+
+# Required explicit artifact exclusions
+artifacts/checkpoints/
+artifacts/dataset/*.parquet
+artifacts/dataset/*.pt
+artifacts/embeddings/*.npy
+artifacts/embeddings/*.npz
+
+# Frontend package/build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+node_modules/
+dist/
+build/
+*.zip
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.egg-info/
+
+# Generated per-fold CV/transfer reports and UMAP plots
+artifacts/reports/aggregated/
+artifacts/reports/transfer/
+artifacts/reports/transfer_scaffold/
+artifacts/reports/*_f*_s*.json
+artifacts/reports/umap_oof_*.png
+artifacts/reports/umap_reference_full_data.png

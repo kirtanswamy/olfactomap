@@ -1,0 +1,152 @@
+{
+  "status": "evaluated",
+  "dataset_manifest_sha256": "b60965fa5c911ad6f7cea821547699f4ad8cf1c38f82424fd48b1e1f6771dfd2",
+  "source_csv_sha256": "0c18b6e9f0f99b772203ba4da30a96b3d60db700349376cbafe23512a9baa704",
+  "probe_method": "StandardScaler + RidgeCV (alphas=logspace(-2, 4, 25), LOO-GCV on train split) applied identically to 256-D POM embeddings and 2048-bit Morgan fingerprints across 5 CV fold models (seed=0)",
+  "tasks": {
+    "dravnieks_1985": {
+      "target_descriptor": "SWEET (% applicable)",
+      "unseen_vs_openpom": "11/138",
+      "splits": {
+        "iterative-stratified": {
+          "valid_rows": 138,
+          "train_rows": 110,
+          "test_rows": 28,
+          "external_dataset_sha256": "4207a7e90965745e7a6328a76fd2189dc0a8d6c3eecbfefd92ddb5a6ab726fb1",
+          "external_dataset_target_sha256": "5964e681bbe14349f3edb3b99ca3971b38a4f1d21ad285c671a7a448901b6e4f",
+          "aggregate": {
+            "pom_embedding": {
+              "r2": {
+                "mean": 0.4082178209644337,
+                "std": 0.04133962969729914,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 11.13620324518993,
+                "std": 0.48809405582884163,
+                "n_valid_folds": 5
+              }
+            },
+            "morgan_fingerprint": {
+              "r2": {
+                "mean": 0.21750114473773507,
+                "std": 0.0,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 13.898795230936518,
+                "std": 0.0,
+                "n_valid_folds": 5
+              }
+            }
+          }
+        },
+        "murcko-scaffold": {
+          "valid_rows": 138,
+          "train_rows": 110,
+          "test_rows": 28,
+          "external_dataset_sha256": "4207a7e90965745e7a6328a76fd2189dc0a8d6c3eecbfefd92ddb5a6ab726fb1",
+          "external_dataset_target_sha256": "5964e681bbe14349f3edb3b99ca3971b38a4f1d21ad285c671a7a448901b6e4f",
+          "aggregate": {
+            "pom_embedding": {
+              "r2": {
+                "mean": 0.3786695159554677,
+                "std": 0.034921208305371265,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 11.679336462561409,
+                "std": 0.2798571503096519,
+                "n_valid_folds": 5
+              }
+            },
+            "morgan_fingerprint": {
+              "r2": {
+                "mean": 0.21750114473773507,
+                "std": 0.0,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 13.898795230936518,
+                "std": 0.0,
+                "n_valid_folds": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    "keller_2016": {
+      "target_descriptor": "HOW PLEASANT IS THE SMELL? (mean rating)",
+      "unseen_vs_openpom": "10/474",
+      "splits": {
+        "iterative-stratified": {
+          "valid_rows": 474,
+          "train_rows": 379,
+          "test_rows": 95,
+          "external_dataset_sha256": "f41a79caea2b1650bb821d80f0f0ad861fa3a02dce0e13ed718688e84e944071",
+          "external_dataset_target_sha256": "44e1505ca33d23bdaf024e6f25af247cd93bb9a249248f4ef68a84485c80bb26",
+          "aggregate": {
+            "pom_embedding": {
+              "r2": {
+                "mean": 0.37858357637988044,
+                "std": 0.04635424559298001,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 6.91330196377533,
+                "std": 0.26235093703445206,
+                "n_valid_folds": 5
+              }
+            },
+            "morgan_fingerprint": {
+              "r2": {
+                "mean": 0.33627719576200754,
+                "std": 0.0,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 7.030642185310192,
+                "std": 0.0,
+                "n_valid_folds": 5
+              }
+            }
+          }
+        },
+        "murcko-scaffold": {
+          "valid_rows": 474,
+          "train_rows": 379,
+          "test_rows": 95,
+          "external_dataset_sha256": "f41a79caea2b1650bb821d80f0f0ad861fa3a02dce0e13ed718688e84e944071",
+          "external_dataset_target_sha256": "44e1505ca33d23bdaf024e6f25af247cd93bb9a249248f4ef68a84485c80bb26",
+          "aggregate": {
+            "pom_embedding": {
+              "r2": {
+                "mean": 0.4061845779833579,
+                "std": 0.03493035489251546,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 6.77789137130127,
+                "std": 0.2549392054904014,
+                "n_valid_folds": 5
+              }
+            },
+            "morgan_fingerprint": {
+              "r2": {
+                "mean": 0.33627719576200754,
+                "std": 0.0,
+                "n_valid_folds": 5
+              },
+              "mae": {
+                "mean": 7.030642185310192,
+                "std": 0.0,
+                "n_valid_folds": 5
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

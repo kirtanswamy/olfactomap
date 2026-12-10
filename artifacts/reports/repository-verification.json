@@ -1,0 +1,90 @@
+{
+  "repository": "kirtanswamy/olfactomap",
+  "status": "passed",
+  "hard_failures": [],
+  "blocked_checks": [],
+  "checks": {
+    "required_files": {
+      "passed": true,
+      "missing": [],
+      "count": 67
+    },
+    "prohibited_tracked_paths": {
+      "passed": true,
+      "paths": []
+    },
+    "fixture": {
+      "rows": 50,
+      "labels": [
+        "sweet",
+        "floral",
+        "citrus",
+        "woody"
+      ],
+      "passed": true
+    },
+    "fixture_split_invariants": {
+      "passed": true,
+      "rows": 48,
+      "unique_inchikeys": 48,
+      "scaffold_groups": 40,
+      "folds": 3,
+      "seed": 17
+    },
+    "embedding_dimension": {
+      "passed": true,
+      "projection_dimension": 256,
+      "artifact_files_checked": [
+        "embeddings_oof_random_f0_s0.npz",
+        "embeddings_oof_random_f0_s1.npz",
+        "embeddings_oof_random_f1_s0.npz",
+        "embeddings_oof_random_f1_s1.npz",
+        "embeddings_oof_random_f2_s0.npz",
+        "embeddings_oof_random_f2_s1.npz",
+        "embeddings_oof_random_f3_s0.npz",
+        "embeddings_oof_random_f3_s1.npz",
+        "embeddings_oof_random_f4_s0.npz",
+        "embeddings_oof_random_f4_s1.npz",
+        "embeddings_oof_scaffold_f0_s0.npz",
+        "embeddings_oof_scaffold_f0_s1.npz",
+        "embeddings_oof_scaffold_f1_s0.npz",
+        "embeddings_oof_scaffold_f1_s1.npz",
+        "embeddings_oof_scaffold_f2_s0.npz",
+        "embeddings_oof_scaffold_f2_s1.npz",
+        "embeddings_oof_scaffold_f3_s0.npz",
+        "embeddings_oof_scaffold_f3_s1.npz",
+        "embeddings_oof_scaffold_f4_s0.npz",
+        "embeddings_oof_scaffold_f4_s1.npz",
+        "reference_map.npz"
+      ],
+      "status": "checked"
+    },
+    "documentation": {
+      "passed": true,
+      "missing_readme_sections": []
+    },
+    "required_generated_artifact_ignores": {
+      "passed": true,
+      "missing": []
+    },
+    "tracked_reports_directory": {
+      "passed": true,
+      "empty_gitkeep": true
+    },
+    "benchmark_claims_withheld": {
+      "passed": true
+    },
+    "no_dataset_download_in_ci": {
+      "passed": true
+    },
+    "python_runtime": {
+      "passed": true,
+      "blocked": false,
+      "actual": "3.11.9",
+      "required": "3.11.x"
+    }
+  },
+  "source_file_count": 76,
+  "source_inventory_method": "git ls-files",
+  "note": "Generated data/model artifacts are intentionally absent from the source package. Local filesystem verification is not equivalent to remote Git tracked-file status when .git is unavailable."
+}

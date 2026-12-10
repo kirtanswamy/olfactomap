@@ -1,0 +1,20 @@
+# Exact Python 3.11 application and development dependency set.
+# For CUDA builds, install the matching PyTorch wheel first, then this file.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==18.1.0
+rdkit==2024.9.6
+torch==2.5.1
+torch-geometric==2.6.1
+scikit-learn==1.5.2
+iterative-stratification==0.1.9
+PyYAML==6.0.2
+lightgbm==4.5.0
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+umap-learn==0.5.7
+matplotlib==3.9.3
+joblib==1.4.2
+pytest==8.3.4
+ruff==0.8.4
+httpx==0.28.1
