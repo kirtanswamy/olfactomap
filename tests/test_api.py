@@ -29,6 +29,31 @@ def test_api_health_does_not_load_model(monkeypatch, tmp_path):
     assert status["application"]["healthy"] is True
     assert status["model"]["ready"] is False
     assert status["map_index"]["ready"] is False
+    assert status["warmup"]["enabled"] is False
+    assert status["warmup"]["status"] == "idle"
+
+
+def test_cors_defaults_to_local_origins_without_regex():
+    origins, origin_regex = api._cors_settings({})
+    assert origins == ["http://127.0.0.1:5173", "http://localhost:5173"]
+    assert origin_regex is None
+
+
+@pytest.mark.parametrize("environment", [{"SPACE_ID": "kirtanswamy/olfactomap-api"}, {"OLF_PRODUCTION": "1"}])
+def test_cors_enables_vercel_regex_for_hosted_deployment(environment):
+    origins, origin_regex = api._cors_settings(environment)
+    assert origins == ["http://127.0.0.1:5173", "http://localhost:5173"]
+    assert origin_regex == r"^https://.*\.vercel\.app$"
+
+
+def test_cors_explicit_values_override_deployment_defaults():
+    origins, origin_regex = api._cors_settings({
+        "SPACE_ID": "hosted",
+        "OLF_ALLOWED_ORIGINS": "https://olfactomap.example, https://www.olfactomap.example",
+        "OLF_ALLOWED_ORIGIN_REGEX": r"^https://preview\.example$",
+    })
+    assert origins == ["https://olfactomap.example", "https://www.olfactomap.example"]
+    assert origin_regex == r"^https://preview\.example$"
 
 
 def test_api_top_k_is_bounded_by_loaded_label_count(monkeypatch):

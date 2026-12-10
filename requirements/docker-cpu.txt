@@ -1,0 +1,18 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.5.1+cpu
+torch-geometric==2.6.1
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==18.1.0
+scipy==1.14.1
+scikit-learn==1.5.2
+rdkit==2024.9.6
+umap-learn==0.5.7
+numba==0.60.0
+PyYAML==6.0.2
+Pillow==11.0.0
+joblib==1.4.2
+pydantic==2.10.4
+fastapi==0.115.6
+uvicorn[standard]==0.34.0

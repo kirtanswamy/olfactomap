@@ -4,7 +4,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import unicodedata
+from collections.abc import Mapping
+from contextlib import asynccontextmanager
 from difflib import get_close_matches
 from functools import lru_cache
 from io import BytesIO
@@ -21,14 +24,61 @@ from smell.calibrate import CALIBRATION_SCHEMA_VERSION, sha256_file
 from smell.data.featurize import strip_stereo_mol
 from smell.predict import MAX_TOP_K, OdorEnsemblePredictor, OdorPredictor, checkpoints_from_pattern
 
+_WARMUP_STATUS: dict[str, bool | str | None] = {"enabled": False, "status": "idle", "error": None}
+_WARMUP_LOCK = threading.Lock()
+
+
+def _cors_settings(environ: Mapping[str, str] | None = None) -> tuple[list[str], str | None]:
+    """Resolve local and explicitly configured production CORS settings."""
+    values = os.environ if environ is None else environ
+    origins = values.get("OLF_ALLOWED_ORIGINS") or "http://127.0.0.1:5173,http://localhost:5173"
+    allowed_origins = [origin.strip() for origin in origins.split(",") if origin.strip()]
+    configured_regex = values.get("OLF_ALLOWED_ORIGIN_REGEX")
+    if configured_regex is not None:
+        origin_regex = configured_regex or None
+    elif values.get("SPACE_ID") or values.get("OLF_PRODUCTION") == "1":
+        origin_regex = r"^https://.*\.vercel\.app$"
+    else:
+        origin_regex = None
+    return allowed_origins, origin_regex
+
+
+def _warmup_worker() -> None:
+    with _WARMUP_LOCK:
+        _WARMUP_STATUS.update(status="warming", error=None)
+    try:
+        get_predictor()
+        if not _oof_reference():
+            raise RuntimeError("Strict OOF prediction cache or reference map is unavailable.")
+    except Exception as error:  # Warmup failure must not prevent the API process from serving.
+        with _WARMUP_LOCK:
+            _WARMUP_STATUS.update(status="failed", error=f"{type(error).__name__}: {error}")
+    else:
+        with _WARMUP_LOCK:
+            _WARMUP_STATUS.update(status="ready", error=None)
+
+
+@asynccontextmanager
+async def lifespan(_application: FastAPI):
+    enabled = os.getenv("OLF_WARMUP_ON_STARTUP", "0") == "1"
+    with _WARMUP_LOCK:
+        _WARMUP_STATUS.update(enabled=enabled, status="warming" if enabled else "idle", error=None)
+    if enabled:
+        threading.Thread(target=_warmup_worker, name="olfactomap-warmup", daemon=True).start()
+    yield
+
+
+_allowed_origins, _allowed_origin_regex = _cors_settings()
 app = FastAPI(
     title="OlfactoMap API",
     description="Stereo-agnostic SMILES-to-odor prediction and final-reference molecular map lookup.",
     version="0.1.0",
+    lifespan=lifespan,
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=_allowed_origins,
+    allow_origin_regex=_allowed_origin_regex,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
@@ -278,10 +328,13 @@ def get_predictor() -> OdorEnsemblePredictor | OdorPredictor:
 def health() -> dict:
     # This endpoint only inspects paths. It intentionally does not load model weights.
     snapshot = health_snapshot()
+    with _WARMUP_LOCK:
+        warmup = dict(_WARMUP_STATUS)
     snapshot.update({
         "api_version": "1.0.0",
         "resolver_entries": len(_AROMA_LIBRARY) + len(_SCENT_ALIASES) + len(_MOLECULE_NAME_LIBRARY),
         "blend_ready": True,
+        "warmup": warmup,
     })
     return snapshot
 
