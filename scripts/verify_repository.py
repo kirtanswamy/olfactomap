@@ -122,7 +122,7 @@ def main() -> int:
     checks["required_files"] = {"passed": not missing, "missing": missing, "count": len(REQUIRED_FILES)}
     prohibited = [name for name in files if name.startswith(PROHIBITED_PREFIXES)
                   or Path(name).suffix.lower() in PROHIBITED_SUFFIXES
-                  or Path(name).name.startswith(".env")
+                  or (Path(name).name.startswith(".env") and Path(name).name != ".env.example")
                   or Path(name).name in PROHIBITED_NAMES
                   or Path(name).name.startswith("secrets.")]
     checks["prohibited_tracked_paths"] = {"passed": not prohibited, "paths": prohibited}
